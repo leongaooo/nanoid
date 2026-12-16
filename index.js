@@ -64,9 +64,10 @@ export function customRandom(alphabet, defaultSize, getRandom) {
     // for entropy collection take time. To avoid extra calls,
     // extra bytes are requested in advance to cover rejections.
     //
-    // `1.6` is a magic number chosen from benchmarks: a 60% margin over the
-    // theoretical minimum `size / (safeByteCutoff / 256)`, which keeps the
-    // rejection loop below from running twice.
+    // `step` determines how many random bytes to request.
+    // `1.6` is a magic number chosen from benchmarks: it is 60% more than
+    // `size / (safeByteCutoff / 256)`, which keeps the loop below from
+    // needing a second pass.
     let step = Math.ceil((1.6 * 256 * size) / safeByteCutoff)
     while (true) {
       let bytes = getRandom(step)
